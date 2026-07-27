@@ -1,0 +1,6 @@
+entity_id,monthly_revenue,operational_cost,customer_satisfaction,incident_count
+E001,42000,30000,92,0
+E002,68000,52000,78,1
+E003,51000,50000,65,2
+E004,83000,90000,48,3
+E005,36000,25000,85,1
