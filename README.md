@@ -462,7 +462,7 @@ ORIEN is built around the following core principles:
 Clone the repository:
 
 ```bash
-git clone https://github.com/USERNAME/ORIEN.git
+git clone https://github.com/basakerdem-o/ORIEN.git
 ```
 
 Navigate to the project directory:
