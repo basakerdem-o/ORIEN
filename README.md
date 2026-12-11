@@ -16,11 +16,11 @@
   </picture>
 </p>
 
-# ORIEN
+# ORIEN (v2.0)
 
 *Operational Reasoning & Intelligent Engine Network*
 
-An AI-Powered **Enterprise Decision Intelligence Platform**
+An AI-Powered **Enterprise Hybrid Decision Intelligence & Risk Governance Platform**
 
 🇹🇷 *Türkçe Sürüm:* [README_TR](docs/README_TR.md)
 
@@ -28,7 +28,7 @@ An AI-Powered **Enterprise Decision Intelligence Platform**
 
 # Overview
 
-ORIEN (Operational Reasoning & Intelligent Engine Network) is an AI-powered **Enterprise Decision Intelligence Platform** designed to transform structured data into meaningful, explainable, and actionable business decisions.
+ORIEN (Operational Reasoning & Intelligent Engine Network) is an AI-powered **Enterprise Hybrid Decision Intelligence & Risk Governance Platform** designed to transform structured data into meaningful, explainable, and actionable business decisions.
 
 Unlike traditional analytics tools, ORIEN combines:
 
@@ -42,7 +42,10 @@ Unlike traditional analytics tools, ORIEN combines:
 - department-specific business evaluations,
 - company-level decision intelligence,
 - holding-level portfolio analysis,
-- executive AI reporting,
+- KVKK / GDPR PII masking and prompt injection security governance,
+- hybrid AI synthesis (Groq cloud inference + Ollama local fallback),
+- interactive executive decision cockpit (`Streamlit`),
+- bilingual executive AI reporting (`EN` / `TR`),
 - and automated report generation
 
 within a unified decision-support workflow.
@@ -63,11 +66,12 @@ ORIEN unifies this process into a single platform that:
 - identifies potential risks,
 - evaluates business departments independently,
 - compares companies across an entire holding structure,
-- interprets results using Explainable Artificial Intelligence,
+- protects sensitive personal and financial identifiers via **KVKK / GDPR PII masking** and **Prompt Injection guards**,
+- interprets results using **Explainable Artificial Intelligence** with hybrid cloud/local resilience,
 - prioritizes strategic risks,
-- and automatically generates executive-ready reports.
+- and provides both an **interactive governance cockpit** and **automated executive-ready reports**.
 
-The objective is not only to detect risks, but also to explain why they occur, prioritize them, and provide decision-makers with trustworthy, transparent, and actionable insights.
+The objective is not only to detect risks, but also to explain why they occur, prioritize them, ensure data privacy compliance, and provide decision-makers with trustworthy, transparent, and actionable insights.
 
 ---
 
@@ -76,6 +80,7 @@ The objective is not only to detect risks, but also to explain why they occur, p
 - Modular and scalable architecture
 - Industry-independent design
 - End-to-end Decision Intelligence workflow
+- Interactive **Enterprise Decision Cockpit** (`Streamlit` UI)
 - Company-level analysis
 - Holding-level portfolio analysis
 - Multi-company processing pipeline
@@ -85,13 +90,16 @@ The objective is not only to detect risks, but also to explain why they occur, p
 - Risk scoring system
 - Explainable AI evaluations
 - Department-specific business analysis
+- **KVKK / GDPR PII Masking Engine** (TCKN, IBAN, Email, Phone redaction)
+- **Prompt Injection Guard** runtime protection & simulator
+- **Hybrid AI Architecture** (Groq Cloud API + Ollama `qwen2.5:0.5b` local fallback)
 - AI Context Builder
 - Prompt Builder
 - Response Parser
 - Report Writer
-- AI-powered executive reporting
-- Markdown, PDF, JSON and TXT report generation
-- Model persistence (.pkl)
+- Bilingual (`EN` / `TR`) AI-powered executive reporting
+- Markdown, PDF, JSON, TXT, and visual chart generation
+- Model persistence (`.pkl`)
 - Support for multiple AI providers
 - Microsoft AI Foundry-ready architecture
 - Infrastructure prepared for Azure, Microsoft Fabric, and Copilot integration
@@ -100,121 +108,124 @@ The objective is not only to detect risks, but also to explain why they occur, p
 
 # Workflow
 
-```text
-Input Data
-     │
-     ▼
-Data Validation
-     │
-     ▼
-Data Preprocessing
-     │
-     ▼
-Data Analysis
-     │
-     ▼
-Statistical Engine
-     │
-     ▼
-Machine Learning
-     │
-     ▼
-Risk Engine
-     │
-     ▼
-Decision Engine
-     │
-     ▼
-Explainability
-     │
-     ▼
-Company Business Evaluations
-     │
-     ▼
-Holding Business Evaluations
-     │
-     ▼
-AI Context Builder
-     │
-     ▼
-Prompt Builder
-     │
-     ▼
-AI Analysis
-     │
-     ▼
-Response Parser
-     │
-     ▼
-Report Writer
-     │
-     ▼
-Markdown • PDF • JSON • TXT
-```
+    Input Data
+         │
+         ▼
+    Data Validation
+         │
+         ▼
+    Data Preprocessing
+         │
+         ▼
+    Data Analysis
+         │
+         ▼
+    Statistical Engine
+         │
+         ▼
+    Machine Learning
+         │
+         ▼
+    Risk Engine
+         │
+         ▼
+    Decision Engine
+         │
+         ▼
+    Explainability
+         │
+         ▼
+    Company Business Evaluations
+         │
+         ▼
+    Holding Business Evaluations
+         │
+         ▼
+    KVKK / GDPR PII Masking & Prompt Injection Guard
+         │
+         ▼
+    AI Context Builder
+         │
+         ▼
+    Prompt Builder
+         │
+         ▼
+    Hybrid AI Analysis (Groq Cloud + Ollama Local Fallback)
+         │
+         ▼
+    Response Parser
+         │
+         ▼
+    Report Writer & Interactive Cockpit
+         │
+         ├──► Interactive Governance Cockpit (app.py)
+         └──► Markdown • PDF • JSON • TXT • Charts
 
 ---
 
 # Project Structure
 
-```text
-ORIEN/
-│
-├── ai/
-│   ├── context_builder.py
-│   ├── prompt_builder.py
-│   ├── response_parser.py
-│   ├── report_writer.py
-│   └── runner.py
-│
-├── business/
-│   ├── accounting/
-│   ├── finance/
-│   ├── hr/
-│   ├── inventory/
-│   ├── legal/
-│   ├── management/
-│   ├── marketing/
-│   ├── operations/
-│   ├── public_relations/
-│   ├── research_development/
-│   └── runner.py
-│
-├── data/
-├── docs/
-│   ├── images/
-│   ├── README_TR.md
-│   ├── System_Architecture.md
-│   └── System_Architecture_TR.md
-│
-├── engine/
-│   ├── data_loader.py
-│   ├── data_validator.py
-│   ├── preprocessing.py
-│   ├── data_analysis.py
-│   ├── statistics_engine.py
-│   ├── machine_learning.py
-│   ├── risk_engine.py
-│   ├── decision_engine.py
-│   ├── explainability.py
-│   ├── report_generator.py
-│   └── utils.py
-│
-├── integrations/
-│   ├── groq/
-│   └── microsoft/
-│
-├── models/
-│   └── orien_risk_model.pkl
-│
-├── reports/
-│
-├── .env
-├── .gitignore
-├── config.py
-├── main.py
-├── requirements.txt
-└── README.md
-```
+    ORIEN/
+    │
+    ├── .streamlit/
+    │   └── config.toml
+    │
+    ├── ai/
+    │   ├── context_builder.py
+    │   ├── prompt_builder.py
+    │   ├── response_parser.py
+    │   ├── report_writer.py
+    │   └── runner.py
+    │
+    ├── business/
+    │   ├── accounting/
+    │   ├── finance/
+    │   ├── hr/
+    │   ├── inventory/
+    │   ├── legal/
+    │   ├── management/
+    │   ├── marketing/
+    │   ├── operations/
+    │   ├── public_relations/
+    │   ├── research_development/
+    │   └── runner.py
+    │
+    ├── data/
+    ├── docs/
+    │   ├── images/
+    │   ├── README_TR.md
+    │   ├── System_Architecture.md
+    │   └── System_Architecture_TR.md
+    │
+    ├── engine/
+    │   ├── data_loader.py
+    │   ├── data_validator.py
+    │   ├── preprocessing.py
+    │   ├── data_analysis.py
+    │   ├── statistics_engine.py
+    │   ├── machine_learning.py
+    │   ├── risk_engine.py
+    │   ├── decision_engine.py
+    │   ├── explainability.py
+    │   ├── report_generator.py
+    │   └── utils.py
+    │
+    ├── integrations/
+    │   ├── groq/
+    │   └── microsoft/
+    │
+    ├── models/
+    │   └── orien_risk_model.pkl
+    │
+    ├── reports/
+    │
+    ├── .env
+    ├── .gitignore
+    ├── app.py
+    ├── config.py
+    ├── main.py
+    ├── requirements.txt
+    └── README.md
 
 ---
 
@@ -245,7 +256,7 @@ ORIEN can independently evaluate the following business functions:
 - Research & Development
 - Management
 
-Each module applies its own evaluation logic, and the results are interpreted by the AI to contribute to both **company-level** and **holding-level** decision-making processes.
+Each module applies its own evaluation logic, and the results are interpreted by the AI and surfaced live inside the cockpit to contribute to both **company-level** and **holding-level** decision-making processes.
 
 ---
 
@@ -277,25 +288,26 @@ After individual company analyses are completed, ORIEN aggregates all company ou
 
 ---
 
-# AI Decision Pipeline
+# AI Decision & Governance Pipeline
 
-The AI layer in ORIEN follows the steps below:
+The AI and security layer in ORIEN v2.0 follows the steps below:
 
 1. Receives processed Engine outputs.
 2. Evaluates company risk analysis.
 3. Combines department evaluations.
 4. Aggregates holding-level findings.
 5. Builds a unified AI Context.
-6. Creates optimized prompts.
-7. Sends the context to the selected AI provider.
-8. Parses AI responses.
-9. Produces executive-ready Markdown, PDF, JSON and TXT reports.
+6. Applies **KVKK / GDPR PII Masking** and **Prompt Injection Guard** policies.
+7. Creates optimized, evidence-constrained prompts.
+8. Sends the sanitized context to the primary cloud AI provider (**Groq**) with automatic local fallback (**Ollama**).
+9. Parses AI responses and renders live executive synthesis in the cockpit.
+10. Produces executive-ready Markdown, PDF, JSON, TXT, and visual chart reports.
 
 ---
 
 # Technology Stack
 
-ORIEN brings together modern data analytics and artificial intelligence technologies within a modular architecture.
+ORIEN brings together modern data analytics, security governance, and artificial intelligence technologies within a modular architecture.
 
 | Technology | Purpose |
 |------------|---------|
@@ -304,12 +316,14 @@ ORIEN brings together modern data analytics and artificial intelligence technolo
 | NumPy | Numerical computing |
 | Scikit-learn | Machine learning |
 | Joblib | Model persistence |
-| Groq API | AI integration |
+| Streamlit | Interactive enterprise cockpit UI |
+| Groq API | Cloud LLM integration |
+| Ollama (`qwen2.5:0.5b`) | Local offline LLM fallback |
+| Regex Security Guard | KVKK / GDPR PII masking & prompt injection defense |
 | Microsoft AI Foundry | Enterprise AI integration readiness |
 | Azure | Cloud deployment readiness |
 | Microsoft Fabric | Data platform integration readiness |
 | Microsoft Copilot | AI-assisted workflow readiness |
-
 
 ---
 
@@ -317,59 +331,57 @@ ORIEN brings together modern data analytics and artificial intelligence technolo
 
 Example analysis generated by ORIEN:
 
-```text
-===========================================================
-                 ORIEN EXECUTIVE ANALYSIS REPORT
-===========================================================
+    ===========================================================
+                     ORIEN EXECUTIVE ANALYSIS REPORT
+    ===========================================================
 
-Portfolio Risk Level : MEDIUM
-Companies Analyzed   : 11
-Departments Evaluated: 10
+    Portfolio Risk Level : MEDIUM
+    Companies Analyzed   : 11
+    Departments Evaluated: 10
 
-Risk Distribution
------------------
-LOW       : 3
-MEDIUM    : 5
-HIGH      : 2
-CRITICAL  : 1
+    Risk Distribution
+    -----------------
+    LOW       : 3
+    MEDIUM    : 5
+    HIGH      : 2
+    CRITICAL  : 1
 
-Company Summary
----------------
-• Company A : Medium Risk
-• Company B : High Risk
-• Company C : Low Risk
-...
+    Company Summary
+    ---------------
+    - Company A : Medium Risk
+    - Company B : High Risk
+    - Company C : Low Risk
+    ...
 
-Department Highlights
----------------------
-Finance              : Stable
-Accounting           : Stable
-Operations           : High Attention
-Human Resources      : Normal
-Inventory            : Moderate
-Legal                : Stable
-Marketing            : Moderate
-Public Relations     : Stable
-Research & Development : Moderate
-Management           : Executive Review
+    Department Highlights
+    ---------------------
+    Finance              : Stable
+    Accounting           : Stable
+    Operations           : High Attention
+    Human Resources      : Normal
+    Inventory            : Moderate
+    Legal                : Stable
+    Marketing            : Moderate
+    Public Relations     : Stable
+    Research & Development : Moderate
+    Management           : Executive Review
 
-AI Executive Summary
---------------------
-The holding demonstrates generally stable operational performance.
-Several companies require closer operational monitoring due to elevated
-risk scores. Overall financial indicators remain healthy, while operational
-and customer-related metrics should be prioritized to reduce future risk.
+    AI Executive Summary
+    --------------------
+    The holding demonstrates generally stable operational performance.
+    Several companies require closer operational monitoring due to elevated
+    risk scores. Overall financial indicators remain healthy, while operational
+    and customer-related metrics should be prioritized to reduce future risk.
 
-Strategic Recommendations
--------------------------
-• Prioritize companies with High and Critical risk.
-• Improve operational efficiency.
-• Increase customer satisfaction initiatives.
-• Continue monitoring financial performance.
-• Review resource allocation across the portfolio.
+    Strategic Recommendations
+    -------------------------
+    - Prioritize companies with High and Critical risk.
+    - Improve operational efficiency.
+    - Increase customer satisfaction initiatives.
+    - Continue monitoring financial performance.
+    - Review resource allocation across the portfolio.
 
-===========================================================
-```
+    ===========================================================
 
 ---
 
@@ -383,9 +395,10 @@ After the analysis is completed, ORIEN generates:
 - Risk assessments
 - Explainability results
 - Department evaluations
-- Company AI Reports
-- Holding AI Report
+- Company AI Reports (`EN` & `TR`)
+- Holding AI Report (`EN` & `TR`)
 - Executive recommendations
+- Interactive cockpit views
 - Markdown report
 - PDF report
 - JSON report
@@ -403,6 +416,8 @@ ORIEN is built around the following core principles:
 - Modularity
 - Scalability
 - Explainability
+- Privacy-by-Design (KVKK / GDPR PII Masking)
+- Hybrid AI Resilience (Cloud + Local Fallback)
 - Maintainability
 - Reusability
 - Industry-independent architecture
@@ -432,12 +447,14 @@ ORIEN is built around the following core principles:
 - Prompt Builder
 - Response Parser
 - Report Writer
-- Groq integration
+- Groq integration & Local Ollama fallback
+- KVKK / GDPR PII masking & Prompt Injection Guard
 - Model persistence
 - Markdown report generation
 - PDF report generation
 - JSON report generation
 - TXT report generation
+- Interactive web-based user interface & dashboards (`Streamlit` v2.0)
 - Microsoft AI Foundry-ready architecture
 
 ---
@@ -447,10 +464,8 @@ ORIEN is built around the following core principles:
 - Azure Cloud deployment
 - Microsoft Fabric integration
 - Microsoft Copilot workflows
-- Web-based user interface
 - REST API
 - Real-time data sources
-- Interactive dashboards
 - Automated model retraining
 - Multi-agent architecture
 - Expanded support for additional AI providers
@@ -461,29 +476,25 @@ ORIEN is built around the following core principles:
 
 Clone the repository:
 
-```bash
-git clone https://github.com/basakerdem-o/ORIEN.git
-```
+    git clone https://github.com/basakerdem-o/ORIEN.git
 
 Navigate to the project directory:
 
-```bash
-cd ORIEN
-```
+    cd ORIEN
 
 Install the required dependencies:
 
-```bash
-pip install -r requirements.txt
-```
+    pip install -r requirements.txt
 
-Create a `.env` file and add the required API credentials.
+Create a `.env` file and add the required API credentials (`GROQ_API_KEY`).
 
-Run the project:
+Run the interactive governance cockpit (`v2.0`):
 
-```bash
-python main.py
-```
+    streamlit run app.py
+
+Or run the batch enterprise pipeline:
+
+    python main.py
 
 ---
 
@@ -494,8 +505,6 @@ Planned future enhancements include:
 - Enterprise Azure deployment
 - Microsoft Fabric integration
 - Microsoft Copilot integration
-- Interactive executive dashboards
-- Web-based management interface
 - Real-time streaming data
 - Automated model retraining
 - Multi-agent AI architecture
@@ -510,4 +519,10 @@ This project is currently proprietary. All rights reserved.
 
 ---
 
-> *ORIEN is more than a data analysis tool. It is a modular Enterprise Decision Intelligence Platform designed to transform structured data into explainable, actionable, and AI-supported business decisions for both individual companies and enterprise-scale holding structures.*
+# Disclaimer
+
+*ORIEN is an analytical decision-support and risk governance system. Generated outputs, risk scores, and AI recommendations are intended to assist executive decision-making and do not constitute formal financial, legal, or actuarial audit opinions. Statistical correlations identified by the platform do not imply causality without domain-specific verification.*
+
+---
+
+> *ORIEN is more than a data analysis tool. It is a modular Enterprise Hybrid Decision Intelligence & Risk Governance Platform designed to transform structured data into explainable, actionable, and AI-supported business decisions for both individual companies and enterprise-scale holding structures.*

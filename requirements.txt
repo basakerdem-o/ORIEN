@@ -2,8 +2,11 @@ pandas
 numpy
 scipy
 scikit-learn
+joblib
 matplotlib
 seaborn
 openpyxl
 groq
 python-dotenv
+streamlit
+requests
